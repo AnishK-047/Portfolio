@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anish K | Data Analyst</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="nav-container">
+
+        <div class="logo">ANISH</div>
+
+        <nav id="nav-links">
+            <a href="#top">Home</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+            <a href="/invite/" class="hire-btn">Hire Me</a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+    </div>
+</header>
+
+
+<!-- MAIN CONTENT -->
+<main id="top">
+    {% block content %}{% endblock %}
+</main>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+    <p>© 2026 Anish K. All rights reserved.</p>
+</footer>
+
+
+<!-- JS -->
+<script src="{% static 'js/script.js' %}"></script>
+
+</body>
+</html>

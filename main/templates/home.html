@@ -1,0 +1,178 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load static %}
+
+<!-- HERO -->
+<section class="hero">
+
+    <img src="{% static 'images/profile.jpeg' %}" alt="Profile" class="profile-img">
+
+    <h1>ANISH K</h1>
+    <h2>Aspiring SQL | Python | Power BI | Excel | Statistics</h2>
+
+    <p>
+        I transform raw data into powerful insights that help businesses make smarter,
+        faster, and data-driven decisions.
+    </p>
+
+    <div class="hero-buttons">
+        <a href="#projects" class="btn">View Projects</a>
+        <a href="#contact" class="btn outline">Contact Me</a>
+    </div>
+</section>
+
+
+<!-- ABOUT -->
+<section class="section reveal">
+    <h2>About Me</h2>
+
+    <p>
+        I am a detail-oriented Data Analyst with strong expertise in SQL, Python,
+        Power BI, and Advanced Excel. I specialize in transforming complex datasets
+        into clear, actionable insights through data cleaning, exploratory analysis,
+        and interactive dashboards.
+    </p>
+
+    <p style="margin-top:10px;">
+        My goal is to leverage data to solve real-world problems, improve decision-making,
+        and drive measurable business growth.
+    </p>
+</section>
+
+
+<!-- SKILLS -->
+<section class="section reveal">
+    <h2>Skills</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Programming</h3>
+            <p>Python (Pandas, NumPy, Matplotlib, Seaborn), Web Scraping (BeautifulSoup)</p>
+        </div>
+
+        <div class="card">
+            <h3>Databases</h3>
+            <p>MySQL, Advanced SQL (Joins, Subqueries, Window Functions)</p>
+        </div>
+
+        <div class="card">
+            <h3>Business Intelligence</h3>
+            <p>Power BI (DAX, Data Modeling, RLS), Power Query, Advanced Excel</p>
+        </div>
+
+        <div class="card">
+            <h3>Statistics</h3>
+            <p>Descriptive & Inferential Statistics, Probability, Hypothesis Testing</p>
+        </div>
+
+        <div class="card">
+            <h3>Data Analysis</h3>
+            <p>Data Cleaning, ETL Pipelines, Feature Engineering, KPI Reporting</p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- EXPERIENCE -->
+<section class="section reveal">
+    <h2>Experience</h2>
+
+    <div class="card">
+        <h3>Deloitte Australia Data Analytics Simulation</h3>
+
+        <p>✔ Developed an interactive Tableau dashboard with 4+ key visualizations</p>
+        <p>✔ Analyzed multi-device user behavior to identify trends and insights</p>
+        <p>✔ Evaluated employee equality metrics using advanced Excel techniques</p>
+    </div>
+</section>
+
+
+<!-- PROJECTS -->
+<section class="section reveal" id="projects">
+    <h2>Projects</h2>
+
+    <div class="grid">
+        {% for project in projects %}
+        <div class="card">
+
+            <h3>{{ project.title }}</h3>
+
+            <p>{{ project.description }}</p>
+
+            <p style="margin-top:8px;">
+                <strong>Tech Stack:</strong> {{ project.tech_stack }}
+            </p>
+
+            {% if project.github_link %}
+            <a href="{{ project.github_link }}" target="_blank" class="btn outline" style="margin-top:10px;">
+                View Project →
+            </a>
+            {% endif %}
+
+        </div>
+        {% empty %}
+        <p>No projects added yet.</p>
+        {% endfor %}
+    </div>
+</section>
+
+
+<!-- CERTIFICATES -->
+<section class="section reveal">
+    <h2>Certificates</h2>
+
+    <div class="grid">
+        <div class="card">
+            <img src="{% static "/images/Cert1.jpeg" %}" class="cert-img">
+            <h3>Data Analysis with MySQL</h3>
+            <p>Issued by Innomatics Research Labs</p>
+        </div>
+
+        <div class="card">
+            <img src="{% static "/images/Cert2.jpeg" %}" class="cert-img">
+            <h3>Data Analysis with MySQL</h3>
+            <p>Issued by Innomatics Research Labs</p>
+        </div>
+
+        <div class="card">
+            <img src="{% static "/images/PBI_Cert.jpeg" %}" class="cert-img">
+            <h3>Data Analysis with MySQL</h3>
+            <p>Issued by Innomatics Research Labs</p>
+        </div>
+
+        <div class="card">
+            <img src="{% static "/images/DA.jpeg" %}" class="cert-img">
+            <h3>Data Analysis with MySQL</h3>
+            <p>Issued by Innomatics Research Labs</p>
+        </div>
+
+        <div class="card">
+            <img src="{% static "/images/Deloitte.jpeg" %}" class="cert-img">
+            <h3>Data Analysis Job Simulation</h3>
+            <p>Issued by Deloitte</p>
+        </div>
+    </div>
+</section>
+
+
+<!-- CONTACT -->
+<section class="section contact reveal" id="contact">
+    <h2>Contact</h2>
+
+    <p>📧 Email: <strong>anishgowda1999@gmail.com</strong></p>
+    <p>📞 Phone: <strong>+91 6361313247</strong></p>
+
+    <div class="socials">
+        <a href="https://www.linkedin.com/in/anishk014/" target="_blank">LinkedIn</a>
+        <a href="https://github.com/AnishK-047" target="_blank">GitHub</a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer">
+    © 2026 Anish K • Built with Django
+</div>
+
+{% endblock %}
